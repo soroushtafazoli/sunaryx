@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "collectionTime": 1794923400,
+  "dataList": [
+    {
+      "key": "DP1",
+      "value": "0"
+    },
+    {
+      "key": "DP2",
+      "value": 0
+    },
+    {
+      "key": "Etdy_ge1",
+      "value": "22.5"
+    },
+    {
+      "key": "t_gc_tdy1",
+      "value": "18.5"
+    },
+    {
+      "key": "Etdy_pu1",
+      "value": "0.5"
+    },
+    {
+      "key": "Etdy_use1",
+      "value": "3"
+    },
+    {
+      "key": "Etdy_cg1",
+      "value": "1"
+    },
+    {
+      "key": "Etdy_dcg1",
+      "value": "0.25"
+    },
+    {
+      "key": "T_BAP1",
+      "value": "19"
+    },
+    {
+      "key": "T_RDT2",
+      "value": 40
+    },
+    {
+      "key": "AV1",
+      "value": 230
+    },
+    {
+      "key": "PG_F1",
+      "value": "49.91"
+    },
+    {
+      "key": "ST_PG1",
+      "value": "Purchasing energy"
+    },
+    {
+      "key": "INV_ST1",
+      "value": "Grid connected"
+    },
+    {
+      "key": "D_M",
+      "value": "DEMO-5K"
+    },
+    {
+      "key": "FWv2",
+      "value": "DEMO-1.2"
+    }
+  ]
+}

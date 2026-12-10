@@ -1,0 +1,106 @@
+/* =========================================================
+   Sunaryx design tokens — ported 1:1 from design/zenith-fa/style.css (the approved "Zenith" prototype).
+   Sky palettes are switched with data-sky="dawn|day|dusk|night" on the .zen root.
+   Fonts are self-hosted (@fontsource) instead of Google Fonts; --f-* replace the literal family names
+   (Vazirmatn / Inter / Sora) that the prototype CSS uses.
+   ========================================================= */
+
+:root {
+  --f-vazir: 'Vazirmatn Variable', Vazirmatn, system-ui, sans-serif;
+  --f-inter: 'Inter Variable', Inter, system-ui, sans-serif;
+  --f-sora: 'Sora Variable', Sora, system-ui, sans-serif;
+}
+
+.zen,
+.zen[data-sky='day'] {
+  --chart-tooltip-shadow: 0 6px 18px rgb(15 23 42 / 13%);
+  --bg: #eef2f6;
+  --panel: #ffffff;
+  --soft: #f4f7fa;
+  --ink: #0e1a2b;
+  --muted: #526072;
+  --line: #dce3ea;
+  --solar: #e38b00;
+  --solar-ink: #8f5200;
+  --batt: #0a7366;
+  --grid: #4747c2;
+  --sky-top: #bfddf7;
+  --sky-mid: #e3f0fb;
+  --sky-low: #f8f1e2;
+  --hero-ink: #0e1a2b;
+  --hero-muted: #3f5268;
+  --sun: #ffb000;
+  --sun-glow: rgba(255, 176, 0, 0.32);
+  --alert: #c2410c;
+}
+.zen[data-sky='dawn'] {
+  --bg: #f5f0ee;
+  --panel: #fffdfb;
+  --soft: #faf5f2;
+  --ink: #2a1b24;
+  --muted: #6a5560;
+  --line: #e7ddd9;
+  --solar: #e0760b;
+  --solar-ink: #934400;
+  --batt: #0a7366;
+  --grid: #4747c2;
+  --sky-top: #c9c4e8;
+  --sky-mid: #f4cdbe;
+  --sky-low: #fbe3c4;
+  --hero-ink: #2a1b24;
+  --hero-muted: #55405a;
+  --sun: #ff9838;
+  --sun-glow: rgba(255, 152, 56, 0.34);
+  --alert: #b93c12;
+}
+.zen[data-sky='dusk'] {
+  --chart-tooltip-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+  --bg: #17132b;
+  --panel: #211b3a;
+  --soft: #1c1733;
+  --ink: #f1ecf7;
+  --muted: #b3a8c9;
+  --line: #352c55;
+  --solar: #ff9e4a;
+  --solar-ink: #ffb673;
+  --batt: #4fd6c0;
+  --grid: #a3a3ff;
+  --sky-top: #231a45;
+  --sky-mid: #4a2c5e;
+  --sky-low: #7e3f46;
+  --hero-ink: #f7f1fb;
+  --hero-muted: #d2c6e2;
+  --sun: #ff8a3d;
+  --sun-glow: rgba(255, 138, 61, 0.36);
+  --alert: #ff8a6b;
+}
+.zen[data-sky='night'] {
+  --chart-tooltip-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+  --bg: #0a101d;
+  --panel: #111a2c;
+  --soft: #0e1626;
+  --ink: #e9eef6;
+  --muted: #9ba8bc;
+  --line: #22304a;
+  --solar: #f2b544;
+  --solar-ink: #f6c76d;
+  --batt: #44cdb6;
+  --grid: #9c9cf8;
+  --sky-top: #070c1a;
+  --sky-mid: #0f1a33;
+  --sky-low: #1a2848;
+  --hero-ink: #eef2fa;
+  --hero-muted: #a9b6cc;
+  --sun: #f2b544;
+  --sun-glow: rgba(242, 181, 68, 0.2);
+  --alert: #ff9479;
+}
+
+.zen {
+  --font-text: var(--f-vazir);
+  --font-num: var(--f-vazir);
+}
+html[lang='en'] .zen {
+  --font-text: var(--f-inter);
+  --font-num: var(--f-sora);
+}

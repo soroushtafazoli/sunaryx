@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "stationList": [
+    {
+      "id": "100001",
+      "installedCapacity": 5,
+      "regionTimezone": "Asia/Tehran"
+    }
+  ]
+}

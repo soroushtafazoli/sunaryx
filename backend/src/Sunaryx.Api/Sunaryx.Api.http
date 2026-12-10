@@ -1,0 +1,61 @@
+@api = http://localhost:5020
+
+### Live: latest stored snapshot (also pushed over SignalR at /hubs/live, event "snapshot")
+GET {{api}}/api/v1/live
+Accept: application/json
+
+### Today's power curve (+ data gaps); add ?date=2026-11-15 for another day
+GET {{api}}/api/v1/frames
+
+### Slow measurements of today: grid-voltage | grid-frequency | battery-temperature | inverter-temperature
+GET {{api}}/api/v1/readings/grid-voltage
+
+### Energy: days (default last 30), months of a year, all years
+GET {{api}}/api/v1/energy/days?from=2026-11-01&to=2026-11-17
+
+###
+GET {{api}}/api/v1/energy/months?year=2026
+
+###
+GET {{api}}/api/v1/energy/years
+
+### Grid outages (default last 90 days) and one with its load profile (id = start in Unix seconds)
+GET {{api}}/api/v1/outages
+
+###
+GET {{api}}/api/v1/outages/1794661200
+
+### Devices and alarms
+GET {{api}}/api/v1/devices
+
+###
+GET {{api}}/api/v1/alarms?active=false
+
+###
+POST {{api}}/api/v1/alarms/GRID_LOST-20261114/acknowledge
+
+### Settings: GET returns the document PUT expects
+GET {{api}}/api/v1/settings
+
+###
+PUT {{api}}/api/v1/settings
+Content-Type: application/json
+
+{
+  "plantName": null,
+  "tariff": { "pricePerKwh": 5500, "currency": "IRT", "isConfirmed": false },
+  "reserveSocPct": 20,
+  "outageLoad": { "auto": true, "manualW": 1100 },
+  "outageSchedule": { "enabled": true, "start": "16:30:00", "durationMinutes": 120 },
+  "theme": "auto",
+  "telegram": {
+    "alerts": { "outage": true, "heavyLoad": true, "preOutage": true, "strings": true, "offline": true, "inverter": true, "daily": false },
+    "quietHours": { "enabled": true, "start": "23:00:00", "end": "07:00:00" }
+  }
+}
+
+### Health (database included) and API docs (Development, or Sunaryx:Api:ExposeDocs=true): /swagger
+GET {{api}}/health
+
+###
+GET {{api}}/openapi/v1.json

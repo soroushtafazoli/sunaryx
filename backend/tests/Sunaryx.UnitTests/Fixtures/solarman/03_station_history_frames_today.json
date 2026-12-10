@@ -1,0 +1,37 @@
+{
+  "success": true,
+  "stationDataItems": [
+    {
+      "dateTime": 1794923100,
+      "generationPower": 0,
+      "wirePower": -10,
+      "batteryPower": -10,
+      "batterySoc": 95,
+      "purchasePower": 10
+    },
+    {
+      "dateTime": 1794896400,
+      "generationPower": 3800,
+      "wirePower": 3630,
+      "batteryPower": 50,
+      "batterySoc": 94,
+      "purchasePower": 0
+    },
+    {
+      "dateTime": 1794896700,
+      "generationPower": 3850,
+      "wirePower": 3670,
+      "batteryPower": 60,
+      "batterySoc": 94,
+      "purchasePower": 0
+    },
+    {
+      "dateTime": 1794903900,
+      "generationPower": 4250,
+      "wirePower": 3500,
+      "batteryPower": 550,
+      "batterySoc": 99,
+      "purchasePower": 0
+    }
+  ]
+}

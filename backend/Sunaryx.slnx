@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sunaryx.Api/Sunaryx.Api.csproj" />
+    <Project Path="src/Sunaryx.Application/Sunaryx.Application.csproj" />
+    <Project Path="src/Sunaryx.Domain/Sunaryx.Domain.csproj" />
+    <Project Path="src/Sunaryx.Infrastructure/Sunaryx.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sunaryx.IntegrationTests/Sunaryx.IntegrationTests.csproj" />
+    <Project Path="tests/Sunaryx.UnitTests/Sunaryx.UnitTests.csproj" />
+  </Folder>
+</Solution>

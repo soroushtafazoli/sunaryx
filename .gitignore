@@ -1,0 +1,39 @@
+# --- secrets & local config (never commit) ---
+.env
+.env.*
+!.env.example
+**/secrets.json
+*.user
+appsettings.*.local.json
+
+# --- local API samples and Python cache ---
+tools/api-samples/
+tools/__pycache__/
+__pycache__/
+*.pyc
+
+# --- .NET ---
+bin/
+obj/
+TestResults/
+*.trx
+coverage*.xml
+.vs/
+*.suo
+
+# --- Node / frontend ---
+node_modules/
+dist/
+.vite/
+coverage/
+
+# --- editors & OS ---
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- docker volumes kept locally ---
+.data/

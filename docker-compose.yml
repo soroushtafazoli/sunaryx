@@ -1,0 +1,28 @@
+# Local infrastructure for Sunaryx. Usage:
+#   cp .env.example .env   # then set POSTGRES_PASSWORD
+#   docker compose up -d db
+# Run the API on the host with dotnet run.
+name: sunaryx
+
+services:
+  db:
+    image: timescale/timescaledb:2.31.0-pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sunaryx}
+      POSTGRES_USER: ${POSTGRES_USER:-sunaryx}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      TZ: UTC                       # store instants in UTC; plant-local days are computed in the app
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"   # localhost only
+    volumes:
+      - sunaryx-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  sunaryx-db:
+    name: ${POSTGRES_VOLUME:-sunaryx-db}   # set it in .env to reuse an existing volume

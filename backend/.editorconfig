@@ -1,0 +1,30 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{json,yml,yaml,props,csproj,slnx}]
+indent_size = 2
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_sort_system_directives_first = true
+
+# VB keyword clashes (date, to, ...) — C#-only codebase
+dotnet_diagnostic.CA1716.severity = none
+
+[tests/**.cs]
+# test names use underscores: Method_State_Expectation
+dotnet_diagnostic.CA1707.severity = none
+# xUnit test classes are instantiated by the runner
+dotnet_diagnostic.CA1515.severity = none
+dotnet_diagnostic.CA2007.severity = none
+
+[**/Migrations/*.cs]
+# EF-generated; the hypertable SQL added by hand is the only thing worth reviewing there
+generated_code = true

@@ -1,0 +1,280 @@
+{
+  "success": true,
+  "stationDataItems": [
+    {
+      "year": 2026,
+      "month": 10,
+      "day": 19,
+      "generationValue": 15,
+      "gridValue": 12,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 10,
+      "day": 20,
+      "generationValue": 16,
+      "gridValue": 13,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 10,
+      "day": 26,
+      "generationValue": 17,
+      "gridValue": 14,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 10,
+      "day": 27,
+      "generationValue": 18,
+      "gridValue": 15,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 10,
+      "day": 28,
+      "generationValue": 19,
+      "gridValue": 16,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 10,
+      "day": 29,
+      "generationValue": 15,
+      "gridValue": 12,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 10,
+      "day": 30,
+      "generationValue": 16,
+      "gridValue": 13,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 10,
+      "day": 31,
+      "generationValue": 17,
+      "gridValue": 14,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 1,
+      "generationValue": 18,
+      "gridValue": 15,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 2,
+      "generationValue": 19,
+      "gridValue": 16,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 3,
+      "generationValue": 15,
+      "gridValue": 12,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 4,
+      "generationValue": 16,
+      "gridValue": 13,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 5,
+      "generationValue": 17,
+      "gridValue": 14,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 6,
+      "generationValue": 18,
+      "gridValue": 15,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 7,
+      "generationValue": 19,
+      "gridValue": 16,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 8,
+      "generationValue": 15,
+      "gridValue": 12,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 9,
+      "generationValue": 16,
+      "gridValue": 13,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 10,
+      "generationValue": 17,
+      "gridValue": 14,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 11,
+      "generationValue": 18,
+      "gridValue": 15,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 12,
+      "generationValue": 19,
+      "gridValue": 16,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 13,
+      "generationValue": 15,
+      "gridValue": 12,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 14,
+      "generationValue": 16,
+      "gridValue": 13,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 15,
+      "generationValue": 17,
+      "gridValue": 14,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 16,
+      "generationValue": 18,
+      "gridValue": 15,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "day": 17,
+      "generationValue": 19,
+      "gridValue": 16,
+      "buyValue": 0.5,
+      "useValue": 2,
+      "chargeValue": 1,
+      "dischargeValue": 0.25
+    }
+  ]
+}

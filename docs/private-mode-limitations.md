@@ -1,0 +1,20 @@
+# Private API limitations
+
+Keep the API, database and SignalR on a private host/network. Startup still supports the existing backend simulator and Solarman adapter. The browser demo ships separately with synthetic data.
+
+## Telemetry and calculations
+
+- `SolarmanMapper.ToLive` and `ToFrames` coerce absent power and several counters to zero, and station history assumes grid availability. The current contract cannot recover the distinction between absent fields and measured zero after the mapper has applied that conversion. A nullable or quality-aware contract, ingestion and storage path are needed for private accuracy.
+- The Live chart leaves ambiguous zero-power samples blank for legacy private sources. The backup-load overlay requires a reported outage and usable power readings. Private production continuation uses a clear-sky model scaled by observed production so far.
+- `SolarmanMapper.GridAvailable` uses frequency and status heuristics. It needs real outage samples and time-aligned signals for validation. A polling gap only establishes missing observations. Historical samples cannot verify a grid interruption in that interval.
+- `OutageDetector` integrates reported backup load, clips discharge to that load and assigns the remainder to solar. The private outage splits, peaks and learned typical load depend on the upstream load measurement and signal semantics. Validate against measured EPS/load and grid telemetry before treating them as definitive. The frontend power-flow estimate is bounded by the reported load. It omits unverified AC output, grid current and EPS state.
+- The private API's backup response uses the existing backend calculator. The frontend uses a 90% efficiency assumption. The runtime simulator requires a verified continuous backup power limit to report a usable runtime. The current private API does not expose that limit. The simulator still shows available energy when charge, capacity and reserve are known.
+- History preserves valid zeros from the backend Simulator and zero production on recorded Solarman days. Solarman can substitute zero for absent live production and export counters and for absent daily export. History omits these ambiguous zeros until the API can carry field-level quality. Export and income require usable export readings, and income requires a tariff and currency. Outage duration uses recorded intervals. The private outage log does not guarantee coverage on days without a recorded interval.
+- History’s Day production chart supports timestamp inspection when intraday frames are stored. Daily energy totals remain available for dates without frames. Current-day inspection distinguishes telemetry gaps and times outside the observation window. The displayed clear-sky power is an estimate. Legacy private frames can encode absent values as zero and infer grid state. The History inspector hides ambiguous legacy zero-power fields and labels the remaining readings as reported measurements. Backup load is shown when the frame reports an outage. The public demo’s historical frames are synthetic.
+- Solarman's alarm mapping supplies trigger times without a reliable lifecycle for point events. These appear with unknown current status. Acknowledgement records that an alarm was seen. Explicit active and ended states use separate source evidence. Grid outages inferred by private ingestion are labelled as inferred.
+
+## Release boundaries
+
+- Settings and alarm acknowledgement currently lack application authentication and authorization. API reads and the SignalR hub must remain private as well. A future public API needs authenticated and scoped access, telemetry redaction, and rate limits. CORS is a browser-origin control.
+- Serve the static `build:demo` artifacts on the public host. Keep local environment files, credentials, installation telemetry and vendor samples outside public artifacts.
+- The database integration tests need an isolated TimescaleDB instance and are distinct from the browser demo checks.

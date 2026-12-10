@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "deviceListItems": [
+    {
+      "deviceType": "COLLECTOR",
+      "deviceSn": "COL0001",
+      "connectStatus": 1,
+      "collectionTime": 1794923400
+    },
+    {
+      "deviceType": "INVERTER",
+      "deviceSn": "INV0001",
+      "connectStatus": 2,
+      "collectionTime": 1794923400
+    }
+  ]
+}
