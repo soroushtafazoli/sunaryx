@@ -1,5 +1,7 @@
 # Sunaryx
 
+**[Open the live Sunaryx demo](https://sunaryx.st-dev.click)** · Runs in your browser with synthetic data.
+
 Sunaryx is a bilingual dashboard for a rooftop solar plant with battery backup. Follow the flow of power between the panels, battery, home and grid, then review how much energy the plant exported or how the battery held up during an outage. The interface supports Persian with a Jalali calendar and English.
 
 The React and TypeScript frontend is built with Vite. Its four dashboard pages are Live, History, Battery & Backup, and Devices & Alerts. The static demo uses a browser-only simulator. In private mode the same UI reads an ASP.NET Core 10 API backed by PostgreSQL and TimescaleDB. The API ingests data from a server-side simulator or a Solarman Cloud adapter and publishes snapshots over SignalR.
