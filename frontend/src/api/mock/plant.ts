@@ -1,3 +1,5 @@
+import { demoWindow } from '../demoScenarios';
+import { demoRate, market, rememberRate, sampleRates } from '@/lib/market';
 import { addDays, isoAt, tehranDate, tehranHourNow } from '@/lib/dates';
 import type { AlarmDto, DeviceDto, SettingsDto } from '../types';
 
@@ -57,10 +59,10 @@ let settings: SettingsDto = defaultSettings();
 /** Calculation defaults shared by the demo scenarios. Telemetry and display preferences are independent. */
 export function demoCalculationDefaults() {
   return {
-    tariffPerKwh: 5500,
-    tariffCurrency: 'IRT',
+    tariffPerKwh: sampleRates[market.currency],
+    tariffCurrency: market.currency,
     tariffConfirmed: false,
-    outageSchedule: { enabled: true, startHour: 16.5, durationHours: 2 },
+    outageSchedule: { enabled: true, startHour: demoWindow.s, durationHours: 2 },
     reserveSocPct: 20,
     outageLoad: { auto: true, kw: 1.1 },
   };
@@ -70,6 +72,7 @@ function defaultSettings(): SettingsDto {
   return {
     profile: 'export-sale',
     ...demoCalculationDefaults(),
+    tariffPerKwh: demoRate(),
     theme: 'auto',
     telegram: {
       linked: false,
@@ -94,6 +97,7 @@ export function mockSettings(): SettingsDto {
 
 /** In-memory only: lets the settings page be built and tested before PUT /settings exists. */
 export function mockSaveSettings(next: SettingsDto): SettingsDto {
+  rememberRate(next.tariffPerKwh);
   settings = structuredClone({
     ...next,
     profile: 'export-sale',

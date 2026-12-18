@@ -1,3 +1,4 @@
+import { CardIcon } from '@/layout/icons';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Icon } from '@/layout/icons';
@@ -74,7 +75,10 @@ export function NowCard(p: NowProps) {
     <section className="card rise" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div className="dev-h">
         <div>
-          <h2>{t('battery.nowTitle')}</h2>
+          <h2>
+            <CardIcon name="battery" />
+            {t('battery.nowTitle')}
+          </h2>
           <span className="s">{t('battery.nowSub', { t: p.timeText })}</span>
         </div>
         <span className={`chip ${st.cls}`.trim()}>
@@ -153,7 +157,10 @@ export function NextOutageCard({ coverage: c }: NextProps) {
   return (
     <section className="card rise outages">
       <div className="card-h">
-        <h2>{t('battery.nextTitle')}</h2>
+        <h2>
+          <CardIcon name="schedule" />
+          {t('battery.nextTitle')}
+        </h2>
         <Link className="lnk" to="/settings#outage">
           {t('battery.editSched')}
         </Link>

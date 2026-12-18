@@ -16,10 +16,8 @@ export function VoltageCard({ chart, endMs, hasData }: Props) {
   const { t } = useTranslation();
   const fmt = useFormatter();
   const startMs = endMs - 24 * 3600 * 1000;
-  // the plant's wall clock: UTC shifted by Tehran's fixed +03:30 offset
-  const localHour = (ms: number) => (((ms / 3600000 + 3.5) % 24) + 24) % 24;
   const ticks = [0, 6, 12, 18].map((k) => ({
-    clock: fmt.clock(localHour(startMs + k * 3600000)),
+    clock: fmt.time(new Date(startMs + k * 3600000)),
     first: k === 0,
   }));
   const top = (v: number) => `${((voltY(v) / V_H) * 100 + 1).toFixed(1)}%`;
@@ -61,10 +59,10 @@ export function VoltageCard({ chart, endMs, hasData }: Props) {
               className="lab r num"
               style={{ top: top(V_LIMIT), color: 'var(--solar-ink)', fontWeight: 500 }}
             >
-              {t('devices.gvLim')}
+              {t('devices.gvLim', { v: fmt.number(V_LIMIT) })}
             </span>
             <span className="lab r mut num" style={{ top: top(V_NOMINAL) }}>
-              {t('devices.gvNom')}
+              {fmt.number(V_NOMINAL) + ' V'}
             </span>
             {chart.outages.map((band, i) => (
               <span
@@ -100,7 +98,11 @@ export function VoltageCard({ chart, endMs, hasData }: Props) {
         <div className="state">{t('devices.gvNone')}</div>
       )}
       <div className="cap" style={{ margin: 0 }}>
-        {t('devices.gvCap')}
+        {t('devices.gvCap', {
+          v: fmt.number(V_NOMINAL),
+          lo: fmt.number(V_NOMINAL * 0.9),
+          hi: fmt.number(V_LIMIT),
+        })}
       </div>
     </section>
   );

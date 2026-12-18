@@ -1,3 +1,4 @@
+import { CardIcon } from '@/layout/icons';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { DeviceDto, DeviceStatus, LiveResponse } from '@/api/types';
@@ -52,7 +53,10 @@ export function InverterCard({ device, live, stale }: InverterProps) {
     <section className="card dev rise">
       <div className="dev-h">
         <div>
-          <h2>{t('devices.invT')}</h2>
+          <h2>
+            <CardIcon name="inverter" />
+            {t('devices.invT')}
+          </h2>
           <span className="s">{device ? `${device.model} · ${t('devices.invS')}` : t('devices.invS')}</span>
         </div>
         {device ? (
@@ -146,7 +150,10 @@ export function BatteryCard({ live, reservePct, capacityKwh, stale }: BatteryPro
     <section className="card dev rise" style={{ animationDelay: '.04s' }}>
       <div className="dev-h">
         <div>
-          <h2>{t('devices.batT')}</h2>
+          <h2>
+            <CardIcon name="battery" />
+            {t('devices.batT')}
+          </h2>
           <span className="s">
             {t('devices.batS', { cap: capacityKwh === null ? '—' : fmt.number(capacityKwh, 1) })}
           </span>
@@ -206,7 +213,10 @@ export function LoggerCard({ device, ageMinutes, gapMinutes }: LoggerProps) {
     <section className="card dev rise" style={{ animationDelay: '.08s' }}>
       <div className="dev-h">
         <div>
-          <h2>{t('devices.logT')}</h2>
+          <h2>
+            <CardIcon name="signal" />
+            {t('devices.logT')}
+          </h2>
           <span className="s">
             {device
               ? `${device.model} · ${t(USE_MOCKS ? 'devices.logDemo' : 'devices.logS')}`

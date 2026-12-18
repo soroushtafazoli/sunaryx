@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { useFormatter } from '@/lib/useFormatter';
-import type { Banner } from './derive';
-import type { Now } from './model';
+import { useState } from 'react';
+import type { Banner, DeriveCtx } from './derive';
+import { OutagePlanner } from './OutagePlanner';
 
 const ICONS = {
   outage: (
@@ -21,10 +22,22 @@ const ICONS = {
 };
 
 /** The outage state: grid down, a heavy load that will drain the battery, or "grid is back" for 20 minutes. */
-export function OutageBanner({ banner, now, hour }: { banner: Banner | null; now: Now; hour: number }) {
+export function OutageBanner({ banner, ctx }: { banner: Banner | null; ctx: DeriveCtx }) {
+  if (!banner) return null;
+  return (
+    <BannerContent
+      key={banner.kind === 'back' ? 'back' : ctx.m.date + ':' + banner.sp.s}
+      banner={banner}
+      ctx={ctx}
+    />
+  );
+}
+
+function BannerContent({ banner, ctx }: { banner: Banner; ctx: DeriveCtx }) {
+  const { now, hour } = ctx;
+  const [open, setOpen] = useState(false);
   const { t } = useTranslation();
   const fmt = useFormatter();
-  if (!banner) return null;
 
   const load = fmt.number(now.load, 1);
   let title: string;
@@ -66,18 +79,37 @@ export function OutageBanner({ banner, now, hour }: { banner: Banner | null; now
   }
 
   return (
-    <section className="alert" data-kind={banner.kind} role="status" aria-live="polite">
-      <div className="al-ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24">{ICONS[banner.kind]}</svg>
+    <section className="outage-panel">
+      <div className="alert" data-kind={banner.kind}>
+        <div className="al-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24">{ICONS[banner.kind]}</svg>
+        </div>
+        <div className="al-txt" role="status">
+          <b>{title}</b>
+          <span>{detail}</span>
+        </div>
+        <div className="al-big">
+          <span className="v num">{big}</span>
+          <span className="k">{bigK}</span>
+        </div>
+        {banner.kind !== 'back' && (
+          <button
+            className="plan-toggle"
+            type="button"
+            aria-expanded={open}
+            aria-controls="outage-planner"
+            onClick={() => setOpen(!open)}
+          >
+            {t(open ? 'battery.devices.close' : 'battery.devices.open')}{' '}
+            <span aria-hidden="true">{open ? '−' : '+'}</span>
+          </button>
+        )}
       </div>
-      <div className="al-txt">
-        <b>{title}</b>
-        <span>{detail}</span>
-      </div>
-      <div className="al-big">
-        <span className="v num">{big}</span>
-        <span className="k">{bigK}</span>
-      </div>
+      {banner.kind !== 'back' && (
+        <div id="outage-planner" hidden={!open}>
+          {open && <OutagePlanner ctx={ctx} end={banner.end} />}
+        </div>
+      )}
     </section>
   );
 }

@@ -3,7 +3,7 @@ import { USE_MOCKS } from '@/api/mode';
 import { demoCalculationDefaults } from '@/api/mock/plant';
 import type { LiveResponse, OutagesResponse, PlantProfile, SettingsDto, Theme } from '@/api/types';
 import type { Coverage } from '@/features/battery/model';
-import { Icon } from '@/layout/icons';
+import { Icon, CardIcon, type SymbolName } from '@/layout/icons';
 import { useFormatter } from '@/lib/useFormatter';
 import { DEMO_BACKUP_LIMIT_KW, DISCHARGE_EFFICIENCY } from '@/lib/batteryRuntime';
 import { salesIncome } from '@/lib/sales';
@@ -17,9 +17,10 @@ interface Props {
   update: Update;
 }
 
-function Head({ title, desc }: { title: string; desc: string }) {
+function Head({ title, desc, icon }: { title: string; desc: string; icon: SymbolName }) {
   return (
     <div className="card-h">
+      <CardIcon name={icon} />
       <div>
         <h2>{title}</h2>
         <p>{desc}</p>
@@ -44,6 +45,7 @@ export function PlantCard({
   return (
     <section className="card set rise" id="plant">
       <Head
+        icon="panel"
         title={t('settingsPage.plT')}
         desc={t(USE_MOCKS ? 'settingsPage.demoEstimatesOnly' : 'settingsPage.plD')}
       />
@@ -169,7 +171,7 @@ export function TariffCard({ s, update, soldToday, soldMonth }: TariffProps) {
   const currency = s.tariffCurrency === 'IRT' ? t('common.toman') : s.tariffCurrency;
   return (
     <section className="card set rise" id="tariff" style={{ animationDelay: '.04s' }}>
-      <Head title={t('settingsPage.taT')} desc={t('settingsPage.taD')} />
+      <Head icon="sales" title={t('settingsPage.taT')} desc={t('settingsPage.taD')} />
       <div className="fld">
         <label className="lbl" htmlFor="tariffV">
           {t('settingsPage.taRate')}
@@ -177,9 +179,10 @@ export function TariffCard({ s, update, soldToday, soldMonth }: TariffProps) {
         <NumField
           id="tariffV"
           value={s.tariffPerKwh}
-          min={1}
+          min={s.tariffCurrency === 'IRT' ? 1 : 0.0001}
           max={999999}
-          step={100}
+          step={s.tariffCurrency === 'IRT' ? 100 : 0.0001}
+          mode={s.tariffCurrency === 'IRT' ? 'numeric' : 'decimal'}
           suffix={`${currency} / kWh`}
           onCommit={(v) => update((x) => ({ ...x, tariffPerKwh: v, tariffConfirmed: false }))}
         />
@@ -211,7 +214,7 @@ export function TariffCard({ s, update, soldToday, soldMonth }: TariffProps) {
           return (
             <div key={label}>
               <dt>{label}</dt>
-              <dd className="num">{income === null ? '—' : `${fmt.number(income)} ${currency}`}</dd>
+              <dd className="num">{income === null ? '—' : `${fmt.income(income)} ${currency}`}</dd>
             </div>
           );
         })}
@@ -253,7 +256,7 @@ export function OutageCard({ s, update, cover }: Props & { cover: Coverage }) {
         : t(`settingsPage.readiness.${cover.kind}`);
   return (
     <section className="card set rise" id="outage" style={{ animationDelay: '.08s' }}>
-      <Head title={t('settingsPage.ouT')} desc={t('settingsPage.ouD')} />
+      <Head icon="schedule" title={t('settingsPage.ouT')} desc={t('settingsPage.ouD')} />
       <Switch
         borderless
         title={t('settingsPage.ouOn')}
@@ -351,7 +354,7 @@ export function DisplayCard({ update }: { update: Update }) {
   const theme = useUi((x) => x.theme);
   return (
     <section className="card set rise" style={{ animationDelay: '.12s' }}>
-      <Head title={t('settingsPage.diT')} desc={t('settingsPage.diD')} />
+      <Head icon="display" title={t('settingsPage.diT')} desc={t('settingsPage.diD')} />
       <div className="fld">
         <span className="lbl">{t('settingsPage.diLang')}</span>
         <Segmented
@@ -411,7 +414,7 @@ export function TelegramCard({ s, update }: Props) {
   const hours = Array.from({ length: 24 }, (_, h) => h);
   return (
     <section className="card set rise" id="telegram" style={{ animationDelay: '.16s' }}>
-      <Head title={t('settingsPage.tgT')} desc={t('settingsPage.tgD')} />
+      <Head icon="alert" title={t('settingsPage.tgT')} desc={t('settingsPage.tgD')} />
       <div className="tg-state">
         <div>
           <span className="ic" style={tg.linked ? undefined : { background: 'var(--muted)' }}>
@@ -499,7 +502,7 @@ export function DemoEnvironmentCard({ onReset }: { onReset(): void }) {
   const { t } = useTranslation();
   return (
     <section className="card set rise demo-environment" id="source">
-      <Head title={t('settingsPage.demoTitle')} desc={t('settingsPage.demoSource')} />
+      <Head icon="source" title={t('settingsPage.demoTitle')} desc={t('settingsPage.demoSource')} />
       <dl className="demo-details">
         <div>
           <dt>{t('settingsPage.demoSession')}</dt>
@@ -525,7 +528,7 @@ export function SourceCard({ s }: { s: SettingsDto }) {
   const { t } = useTranslation();
   return (
     <section className="card set rise" id="source" style={{ animationDelay: '.2s' }}>
-      <Head title={t('settingsPage.dsT')} desc={t('settingsPage.dsD')} />
+      <Head icon="source" title={t('settingsPage.dsT')} desc={t('settingsPage.dsD')} />
       <div className="src-list" role="radiogroup" aria-label={t('settingsPage.dsT')}>
         {SOURCES.map((src) => {
           const on = s.dataSource === src.id;

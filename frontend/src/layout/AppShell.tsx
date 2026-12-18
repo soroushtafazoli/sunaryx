@@ -1,5 +1,7 @@
+import { sunTimes } from '@/lib/sun';
+import { skyAt } from '@/features/live/model';
 import { useEffect } from 'react';
-import { rememberScenario, useScenarioId } from '@/api/demoScenarios';
+import { DEMO_SCENARIOS, rememberScenario, useScenarioId } from '@/api/demoScenarios';
 import { USE_MOCKS } from '@/api/mode';
 import { Outlet } from 'react-router-dom';
 import { useLiveSocket } from '@/api/liveSocket';
@@ -15,7 +17,9 @@ export function AppShell() {
   useEffect(() => {
     if (USE_MOCKS) rememberScenario(scenario);
   }, [scenario]);
-  const scenarioSky = USE_MOCKS && theme === 'auto' && scenario === 'night' ? 'night' : null;
+  const { date, hour } = DEMO_SCENARIOS[scenario];
+  const sun = USE_MOCKS && theme === 'auto' ? sunTimes(date) : null;
+  const scenarioSky = sun ? skyAt(hour, sun.sunrise, sun.sunset) : null;
   useLiveSocket(); // SignalR push keeps /live fresh; the page polls until it is connected
   return (
     <div className="zen" id="zen" data-sky={skyFor(theme, override ?? scenarioSky)}>

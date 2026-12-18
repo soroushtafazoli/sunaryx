@@ -1,8 +1,13 @@
+import { plantSite } from './market';
 import type { IsoDate, IsoDateTime } from '@/api/types';
 
-/** The plant's time zone. Iran has no daylight saving since 2022, so the offset is a constant. */
-export const TZ = 'Asia/Tehran';
-export const TEHRAN_OFFSET = '+03:30';
+export const TZ = plantSite.zone;
+const minutes = Math.abs(plantSite.minutes);
+export const plantOffset =
+  (plantSite.minutes < 0 ? '-' : '+') +
+  String(Math.floor(minutes / 60)).padStart(2, '0') +
+  ':' +
+  String(minutes % 60).padStart(2, '0');
 
 const dayFormatter = new Intl.DateTimeFormat('en-CA', {
   timeZone: TZ,
@@ -11,7 +16,7 @@ const dayFormatter = new Intl.DateTimeFormat('en-CA', {
   day: '2-digit',
 });
 
-/** The calendar day (Tehran) a moment falls on, "yyyy-MM-dd". */
+/** The calendar day (plant time) a moment falls on, "yyyy-MM-dd". */
 export function tehranDate(d: Date): IsoDate {
   return dayFormatter.format(d);
 }
@@ -39,7 +44,7 @@ export function isoAt(date: IsoDate, hours: number): IsoDateTime {
   const m = Math.floor((totalSeconds % 3600) / 60);
   const s = totalSeconds % 60;
   const p = (n: number) => String(n).padStart(2, '0');
-  return `${date}T${p(h)}:${p(m)}:${p(s)}${TEHRAN_OFFSET}`;
+  return `${date}T${p(h)}:${p(m)}:${p(s)}${plantOffset}`;
 }
 
 /** Fractional local hour-of-day taken from the wall-clock part of an ISO timestamp ("…T16:30:00+03:30" → 16.5). */
@@ -49,7 +54,7 @@ export function hourOfDay(iso: IsoDateTime): number {
   return Number(m[1]) + Number(m[2]) / 60 + Number(m[3] ?? 0) / 3600;
 }
 
-/** Tehran's current wall-clock hour (0–24, fractional). */
+/** The plant’s current wall-clock hour (0–24, fractional). */
 export function tehranHourNow(now: Date = new Date()): number {
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: TZ,

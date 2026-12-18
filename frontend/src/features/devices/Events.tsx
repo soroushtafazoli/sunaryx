@@ -1,3 +1,4 @@
+import { CardIcon } from '@/layout/icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -127,7 +128,7 @@ export function Events({ events, today, demo, loading, incomplete, onAcknowledge
         break;
       case 'tariff':
         title = t('devices.eTarT');
-        desc = t('devices.eTarD', { v: fmt.number(e.price) });
+        desc = t('devices.eTarD', { currency: fmt.currency, v: fmt.rate(e.price) });
         end = (
           <Link className="act" to="/settings#tariff">
             {t('devices.setTariff')}
@@ -180,7 +181,10 @@ export function Events({ events, today, demo, loading, incomplete, onAcknowledge
   return (
     <section className="card rise events-card" aria-labelledby="events-title">
       <div className="card-h events-head">
-        <h2 id="events-title">{t('devices.evT')}</h2>
+        <h2 id="events-title">
+          <CardIcon name="alert" />
+          {t('devices.evT')}
+        </h2>
         <div className="event-filters">
           <label>
             {t('devices.filterCategory')}

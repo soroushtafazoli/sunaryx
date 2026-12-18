@@ -110,7 +110,7 @@ export function BarChart({
                       it.kind === 'missing' && it.ghost === 0
                         ? '12%'
                         : h(it.kind === 'missing' ? it.ghost : it.value),
-                    background: it.kind === 'data' ? color : undefined,
+                    backgroundColor: it.kind === 'data' ? color : undefined,
                   }}
                 />
                 {it.kind === 'data' && it.clear > 0 && <div className="cl" style={{ bottom: h(it.clear) }} />}

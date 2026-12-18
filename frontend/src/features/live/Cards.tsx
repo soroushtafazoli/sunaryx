@@ -5,13 +5,11 @@ import { dayAnchor, hourOfDay, diffDays, isoAt } from '@/lib/dates';
 import { outageHours } from '@/features/history/metrics';
 import { salesIncome } from '@/lib/sales';
 import { useFormatter } from '@/lib/useFormatter';
-import type { Formatter } from '@/lib/format';
 import { Approx } from './Approx';
 import { nextOutage, outageRows, peakOf, readiness, stringGapPct } from './derive';
 import type { DeriveCtx } from './derive';
 import type { LiveView } from './useLiveView';
 
-const money = (fmt: Formatter, v: number) => fmt.number(Math.round(v / 100) * 100);
 const CO2_KG_PER_KWH = 0.45;
 
 interface CardProps {
@@ -50,20 +48,24 @@ export function ExportCards({ view, ctx, inOut }: CardProps) {
           <span>{t('live.export.income')}</span> <Approx confirmed={view.tariffConfirmed} />
         </div>
         <div className="big num money">
-          <span>{income === null ? '—' : money(fmt, income)}</span>
-          <small>{t('common.toman')}</small>
+          <span>{income === null ? '—' : fmt.income(income)}</span>
+          <small>{fmt.currency}</small>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           {view.monthSoldBefore !== null && view.tariff !== null && (
             <div className="k strong">
               {t('live.export.incMonth', {
                 m: fmt.monthName(dayAnchor(view.today)),
+                currency: fmt.currency,
                 v: fmt.moneyShort((view.monthSoldBefore + now.eExp) * view.tariff),
               })}
             </div>
           )}
           <div className="k">
-            {t('live.export.tariffLine', { v: view.tariff === null ? '—' : fmt.number(view.tariff) })}
+            {t('live.export.tariffLine', {
+              currency: fmt.currency,
+              v: view.tariff === null ? '—' : fmt.rate(view.tariff),
+            })}
           </div>
         </div>
       </section>
@@ -615,7 +617,7 @@ export function AttentionCard({ view, ctx, exp }: { view: LiveView; ctx: DeriveC
       key: 'tariff',
       icon: 'info',
       title: t('live.attention.tariffT'),
-      body: t('live.attention.tariffD', { v: fmt.number(view.tariff) }),
+      body: t('live.attention.tariffD', { currency: fmt.currency, v: fmt.rate(view.tariff) }),
       action: { label: t('live.attention.tariffA'), to: '/settings' },
     });
   }

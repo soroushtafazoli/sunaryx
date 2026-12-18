@@ -1,3 +1,4 @@
+import { plantSite } from '@/lib/market';
 import type {
   AlarmDto,
   AlarmSeverity,
@@ -8,7 +9,7 @@ import type {
   IsoDateTime,
   OutageRecord,
 } from '@/api/types';
-import { addDays } from '@/lib/dates';
+import { addDays, isoAt } from '@/lib/dates';
 import { isHeavy, ranShort } from '@/features/battery/model';
 
 // What the devices page lists as "events": inverter alarms (from the cloud), outages and data gaps (derived by
@@ -160,7 +161,7 @@ export function buildEvents(i: EventInput): EventItem[] {
   for (const r of missingRuns(i.days, i.monitoringStart)) {
     ev.push({
       id: `missing-${r.from}`,
-      at: `${r.to}T23:59:00+03:30`,
+      at: isoAt(r.to, 23 + 59 / 60),
       cat: 'telemetry',
       severity: 'info',
       status: 'history',
@@ -182,7 +183,7 @@ export function buildEvents(i: EventInput): EventItem[] {
   if (i.exp && !i.tariffConfirmed) {
     ev.push({
       id: 'tariff',
-      at: `${i.today}T00:00:00+03:30`,
+      at: isoAt(i.today, 0),
       cat: 'analytics',
       severity: 'info',
       status: 'active',
@@ -212,11 +213,11 @@ export interface VoltageChart {
 export const V_W = 1200;
 export const V_H = 200;
 const V_MIN = 200;
-const V_MAX = 260;
+const V_MAX = plantSite.volts + 30;
 /** Readings come every 5 min by day, 15 min at night; a longer silence is missing data. */
 const V_BREAK_MS = 40 * 60 * 1000;
-export const V_LIMIT = 253;
-export const V_NOMINAL = 230;
+export const V_LIMIT = Math.round(plantSite.volts * 1.1);
+export const V_NOMINAL = plantSite.volts;
 export const voltY = (v: number) =>
   V_H - ((Math.min(V_MAX, Math.max(V_MIN, v)) - V_MIN) / (V_MAX - V_MIN)) * V_H;
 

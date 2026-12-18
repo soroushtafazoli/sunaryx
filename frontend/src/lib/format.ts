@@ -1,13 +1,15 @@
+import { market } from './market';
 import { TZ } from './dates';
 import type { Lang } from '@/settings/types';
 
 // Number, time and calendar formatting, ported from design/zenith-fa/shell.js.
-// Persian = Persian digits + Jalali calendar; English = Western digits + Gregorian. Time zone: Asia/Tehran.
+// Persian = Persian digits + Jalali calendar; English = Western digits + Gregorian. Plant time zone.
 
 export const locale = (lang: Lang) => (lang === 'fa' ? 'fa-IR' : 'en-US');
 
 /** Message lookup for the few formats that need words ("2 h 30 min"). */
-export type FmtKey = 'fmt.dh' | 'fmt.dm' | 'fmt.dhOnly' | 'fmt.rng' | 'fmt.pct' | 'fmt.nextDayAt';
+export type FmtKey =
+  'common.toman' | 'fmt.dh' | 'fmt.dm' | 'fmt.dhOnly' | 'fmt.rng' | 'fmt.pct' | 'fmt.nextDayAt';
 export type FmtT = (key: FmtKey, vars: Record<string, string>) => string;
 
 const numberFormats = new Map<string, Intl.NumberFormat>();
@@ -31,7 +33,7 @@ const dayFmt = (lang: Lang, opts: Intl.DateTimeFormatOptions, d: Date) =>
 
 const partsFormats = new Map<Lang, Intl.DateTimeFormat>();
 
-/** Y/M/D of a moment in the display calendar (Jalali for fa, Gregorian for en), Tehran time. */
+/** Y/M/D of a moment in the display calendar (Jalali for fa, Gregorian for en), plant time. */
 export function calendarParts(lang: Lang, d: Date): { y: number; m: number; d: number } {
   let f = partsFormats.get(lang);
   if (!f) {
@@ -65,10 +67,13 @@ export interface Formatter {
   /** Money rounded to thousands, grouped. */
   money(v: number): string;
   moneyShort(v: number): string;
+  income(v: number): string;
+  rate(v: number): string;
+  currency: string;
   /** W → kW with fixed digits. */
   kw(watts: number, digits?: number): string;
   kwh(v: number, digits?: number): string;
-  /** HH:mm of a moment, Tehran time. */
+  /** HH:mm of a moment, plant time. */
   time(d: Date): string;
   monthName(d: Date): string;
   /** Month for chart labels: the full name in Persian, the short name in English. */
@@ -119,8 +124,13 @@ export function createFormatter(lang: Lang, t: FmtT): Formatter {
     duration: (hours) => durationMinutes(hours * 60),
     durationMinutes,
     money: (v) => nf(Math.round(v / 1000) * 1000),
+    currency: market.currency === 'IRT' ? t('common.toman', {}) : market.currency,
+    income: (v) => nf(v, market.currency === 'IRT' ? 0 : 2),
+    rate: (v) => nf(v, Number.isInteger(v) ? 0 : Math.abs(v * 100 - Math.round(v * 100)) < 1e-8 ? 2 : 4),
     moneyShort: (v) =>
-      new Intl.NumberFormat(locale(lang), { notation: 'compact', maximumFractionDigits: 1 }).format(v),
+      market.currency !== 'IRT' && Math.abs(v) < 10000
+        ? nf(v, 2)
+        : new Intl.NumberFormat(locale(lang), { notation: 'compact', maximumFractionDigits: 1 }).format(v),
     kw: (w, d = 2) => nf(w / 1000, d),
     kwh: (v, d = 1) => nf(v, d),
     time: (d) =>

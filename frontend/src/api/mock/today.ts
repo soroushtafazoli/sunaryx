@@ -1,5 +1,6 @@
-import { addDays, isoAt, tehranDate, tehranHourNow } from '@/lib/dates';
-import type { DemoScenario } from '../demoScenarios';
+import { plantSite } from '@/lib/market';
+import { TZ, addDays, isoAt, tehranDate, tehranHourNow } from '@/lib/dates';
+import { demoWindow, type DemoScenario } from '../demoScenarios';
 import type {
   FrameDto,
   GridState,
@@ -23,7 +24,7 @@ export function mockSimToday(now: Date, scenario?: DemoScenario) {
   const prior = mockPastDay(addDays(date, -1), now);
   const day = simulateDay('export-sale', {
     date,
-    outage: scenario ? scenario.outage : { s: 16.5, e: 18.5 },
+    outage: scenario ? scenario.outage : demoWindow,
     clouds: scenario?.weather === 'cloudy',
     initialSoc: prior?.pts[288]?.soc,
     gap: GAP,
@@ -58,7 +59,7 @@ export function toFrame(p: SimPoint, date: string): FrameDto {
 function framesOf(day: SimDay | null | undefined, date: IsoDate, hour: number): TodayResponse {
   return {
     date,
-    timeZone: 'Asia/Tehran',
+    timeZone: TZ,
     frames:
       day?.pts.filter((p) => p.h <= hour + 1e-8 && p.h < 24 && !p.gap).map((p) => toFrame(p, date)) ?? [],
     gaps:
@@ -122,8 +123,8 @@ export function readingsAt(p: SimPoint) {
   return {
     batteryTemperatureC: Math.round(21 + p.pv * 0.7 + Math.abs(p.batt)),
     inverterTemperatureC: Math.round(27 + p.pv * 3.4 + Math.abs(p.batt) * 1.2),
-    gridVoltageV: p.outage ? null : Math.round(228.6 + 1.8 * Math.sin(p.h * 2.1)),
-    gridFrequencyHz: p.outage ? null : 50.01,
+    gridVoltageV: p.outage ? null : Math.round(plantSite.volts - 1.4 + 1.8 * Math.sin(p.h * 2.1)),
+    gridFrequencyHz: p.outage ? null : plantSite.hz + 0.01,
   };
 }
 

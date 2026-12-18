@@ -133,7 +133,7 @@ export function MetricBars({
       {metric === 'income' && tariff !== null && (
         <p className="cap">
           {t(tariffConfirmed ? 'history.metricTariff' : 'history.metricTariffAssumed', {
-            value: fmt.number(tariff, Number.isInteger(tariff) ? 0 : 2),
+            value: fmt.rate(tariff),
             currency,
           })}
         </p>

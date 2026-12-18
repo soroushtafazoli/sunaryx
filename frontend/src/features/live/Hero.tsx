@@ -160,9 +160,10 @@ export function Hero({ view, now, hour }: Props) {
   const left = `${((clamped / 24) * 100).toFixed(2)}%`;
 
   const producing = now.pv > 0.05;
+  const capacityPercent = m.KWP > 0 ? (now.pv / m.KWP) * 100 : 0;
   const gapRange = m.gaps.find(([a, b]) => clamped >= a && clamped < b);
   let state = producing
-    ? t('live.state.producing', { p: fmt.number(Math.round((now.pv / m.KWP) * 100)) })
+    ? t('live.state.producing', { p: fmt.number(Math.round(capacityPercent)) })
     : clamped < SR
       ? t('live.state.waiting')
       : t('live.state.sunDown');
@@ -195,6 +196,48 @@ export function Hero({ view, now, hour }: Props) {
             <span className="num">{fmt.clock(clamped)}</span>
           </div>
           <div className="hero-now">
+            {!now.gap && (
+              <svg className="capacity-gauge" viewBox="0 0 80 80" aria-hidden="true">
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="36"
+                  fill="none"
+                  stroke="var(--hero-muted)"
+                  opacity=".55"
+                  strokeWidth="5"
+                  strokeDasharray="1 3.04"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="36"
+                  pathLength="100"
+                  fill="none"
+                  stroke="var(--solar)"
+                  strokeWidth="6"
+                  strokeDasharray={Math.max(0, Math.min(100, capacityPercent)) + ' 100'}
+                  transform="rotate(-90 40 40)"
+                />
+                {sunUp ? (
+                  <>
+                    <circle cx="40" cy="40" r="10" fill="var(--solar)" />
+                    {Array.from({ length: 12 }, (_, i) => (
+                      <path
+                        key={i}
+                        d="M40 20v5"
+                        stroke="var(--solar)"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        transform={'rotate(' + i * 30 + ' 40 40)'}
+                      />
+                    ))}
+                  </>
+                ) : (
+                  <path d="M46 22a18 18 0 1 0 12 27A20 20 0 0 1 46 22" fill="var(--hero-ink)" />
+                )}
+              </svg>
+            )}
             <span className="v num">{now.gap ? '—' : fmt.number(now.pv, 2)}</span>
             <span className="u">kW</span>
           </div>
@@ -219,10 +262,8 @@ export function Hero({ view, now, hour }: Props) {
                 <span>{t('live.incomeToday')}</span> <Approx confirmed={view.tariffConfirmed} />
               </span>
               <span className="v num">
-                <span>
-                  {view.tariff === null ? '—' : fmt.number(Math.round((now.eExp * view.tariff) / 100) * 100)}
-                </span>{' '}
-                <small>{t('common.toman')}</small>
+                <span>{view.tariff === null ? '—' : fmt.income(now.eExp * view.tariff)}</span>{' '}
+                <small>{fmt.currency}</small>
               </span>
             </div>
           )}
@@ -256,6 +297,10 @@ export function Hero({ view, now, hour }: Props) {
         </div>
         <svg viewBox="0 0 1200 300" preserveAspectRatio="none" role="img" aria-label={t('live.sky')}>
           <defs>
+            <linearGradient id="production-gold" x2="0%" y2="100%">
+              <stop stopColor="var(--sun)" />
+              <stop offset="1" stopColor="var(--solar)" stopOpacity=".16" />
+            </linearGradient>
             <clipPath id="clipReveal">
               <rect ref={reveal} className="reveal" x="0" y="0" width="0" height="300" />
             </clipPath>

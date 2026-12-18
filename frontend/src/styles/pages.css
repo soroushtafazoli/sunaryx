@@ -354,6 +354,13 @@ html[dir='ltr'] .round svg {
     height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
     opacity 0.2s;
 }
+.col:not(.miss) .f:not(.sold) {
+  background-image: linear-gradient(
+    180deg,
+    transparent 35%,
+    color-mix(in srgb, var(--panel) 26%, transparent)
+  );
+}
 .col .f.sold {
   background: var(--grid);
   border-radius: 0;
@@ -2060,6 +2067,9 @@ html[lang='fa'] .lc .lab {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
   transition: inset-inline-start 0.2s;
 }
+.sw input:not(:checked) + i {
+  background: var(--muted);
+}
 .sw input:checked + i {
   background: var(--batt);
 }
@@ -2430,6 +2440,8 @@ html[lang='fa'] .lc .lab {
 }
 @media (max-width: 720px) {
   .xl.dense span {
+    display: flex;
+    justify-content: center;
     overflow: visible;
   }
 }
@@ -2455,4 +2467,301 @@ html[lang='fa'] .lc .lab {
 }
 .hint {
   display: block;
+}
+
+/* Shared section markers and surfaces */
+.card-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--grid);
+  background: color-mix(in srgb, currentColor 10%, var(--panel));
+  border-radius: 11px;
+}
+.card-icon:is([data-icon='panel'], [data-icon='inverter'], [data-icon='chart'], [data-icon='alert']) {
+  color: var(--solar-ink);
+  background: color-mix(in srgb, var(--solar) 16%, var(--panel));
+}
+.card-icon:is([data-icon='battery'], [data-icon='sales']) {
+  color: var(--batt);
+}
+.card h2:has(.card-icon) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card:is(.dev, .set, .runtime-card, .history-metric-card, .events-card),
+.r21 > .card,
+.kpi {
+  box-shadow: 0 7px 24px rgb(7 20 42 / 4%);
+}
+.dev,
+.r21 > .card:first-child,
+.kpi {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent, var(--sky-mid)) 10%, var(--panel)),
+    var(--panel) 70%
+  );
+}
+.dev:has([data-icon='battery']),
+.r21 > .card:first-child,
+.kpi[data-accent='batt'] {
+  --accent: var(--batt);
+}
+.dev:has([data-icon='inverter']),
+.kpi[data-accent='solar'] {
+  --accent: var(--solar);
+}
+.dev:has([data-icon='signal']),
+.kpi[data-accent='grid'] {
+  --accent: var(--grid);
+}
+.dev:has([data-icon='battery']) .big1 .v,
+.ready b,
+.kpi[data-accent='batt'] .v {
+  color: var(--batt);
+}
+.kpi[data-accent='solar'] .v {
+  color: var(--solar-ink);
+}
+.kpi[data-accent='grid'] .v {
+  color: var(--grid);
+}
+.dev-h .s {
+  margin-top: 5px;
+}
+.ev .sev {
+  width: fit-content;
+  padding: 4px 8px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  border-radius: 9px;
+}
+.ev.open {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--solar) 7%, transparent), transparent);
+  padding-inline: 12px;
+}
+.ev.open:dir(rtl) {
+  background: linear-gradient(-90deg, color-mix(in srgb, var(--solar) 7%, transparent), transparent);
+}
+.set-grid {
+  align-items: stretch;
+}
+.set .card-h {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.set .card-h .card-icon {
+  margin-top: 2px;
+}
+.set .card-h > div {
+  min-width: 0;
+}
+.sales-preview dd {
+  color: var(--batt);
+}
+.set[id] {
+  scroll-margin-block-start: 90px;
+}
+.runtime-results:has([data-status='Ready']) {
+  border-color: color-mix(in srgb, var(--batt) 38%, var(--line));
+  background: color-mix(in srgb, var(--batt) 6%, var(--panel));
+}
+.runtime-results:has([data-status='Insufficient'], [data-status='Limited']) {
+  border-color: color-mix(in srgb, var(--alert) 38%, var(--line));
+  background: color-mix(in srgb, var(--alert) 6%, var(--panel));
+}
+.cell-lbl {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 12px;
+  font-size: 30px;
+  padding: 0 12px;
+  text-shadow: none;
+  z-index: 1;
+}
+.cell-res {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+.cell-res span {
+  left: 0;
+  transform: translateX(-50%);
+  background: var(--panel);
+  padding-inline: 4px;
+  border-radius: 6px;
+}
+.runtime-options label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 721px) and (max-width: 1190px) {
+  .kpi-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .kpi {
+    grid-column: span 2;
+  }
+  .kpi:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .kpi .v {
+    font-size: 28px;
+  }
+}
+@media (min-width: 960px) and (max-width: 1100px) {
+  .dev-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .dev {
+    padding: 18px;
+  }
+  .dev-h {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 721px) and (max-width: 959px) {
+  .dev-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .dev:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 720px) {
+  .ph {
+    gap: 7px;
+  }
+  .card-icon {
+    width: 31px;
+    height: 31px;
+    padding: 6px;
+  }
+  .card h2 {
+    font-size: 17px;
+  }
+  .card h2:has(.card-icon) {
+    gap: 7px;
+  }
+  .dev,
+  .card.set {
+    padding: 18px;
+  }
+  .dev-grid,
+  .set-grid,
+  .row,
+  .r21 {
+    gap: 14px;
+  }
+  .dev-h,
+  .card-h {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .kpi:last-child:nth-child(odd) .v {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .runtime-options label:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  .runtime-options label:last-child span {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .set[id] {
+    scroll-margin-block-start: 12px;
+  }
+  .kpi .v {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ev.open {
+    padding-inline: 6px;
+  }
+  .cell-lbl {
+    font-size: 24px;
+  }
+}
+@media (max-width: 380px) {
+  .kpi-grid {
+    gap: 8px;
+  }
+  .kpi {
+    padding: 12px;
+  }
+  .kpi .v {
+    font-size: 21px;
+  }
+  .kpi:last-child:nth-child(odd) .v {
+    font-size: 18px;
+    max-width: 92px;
+  }
+  .runtime-options label {
+    padding: 9px 6px;
+    gap: 4px;
+    font-size: 13px;
+  }
+}
+.month-field {
+  display: none;
+}
+.tbl-wrap {
+  container-type: inline-size;
+}
+@container (max-width:559px) {
+  .tbl {
+    min-width: 0;
+  }
+  .tbl .tr.th {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tbl .tr.mrow {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px 14px;
+    text-align: start;
+    padding: 14px 4px;
+    cursor: pointer;
+  }
+  .mrow [role='rowheader'] {
+    grid-column: 1/-1;
+    color: var(--grid);
+  }
+  .month-field {
+    display: block;
+    color: var(--muted);
+    font: 400 12px/1.5 var(--font-text);
+    margin-bottom: 2px;
+  }
+  .mrow [role='cell'] {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
 }

@@ -19,14 +19,16 @@ function Tile({
   v,
   s,
   extra,
+  tone,
 }: {
   k: React.ReactNode;
   v: React.ReactNode;
   s?: React.ReactNode;
   extra?: React.ReactNode;
+  tone?: 'solar' | 'grid' | 'batt';
 }) {
   return (
-    <div className="kpi">
+    <div className="kpi" data-accent={tone}>
       <span className="k">{k}</span>
       <span className="v num history-value-enter">{v}</span>
       {s ? <span className="s">{s}</span> : null}
@@ -59,6 +61,7 @@ export function Kpis({ agg: a, period, exp, tariff, currency, tariffConfirmed, k
     return (
       <div className="kpi-grid">
         <Tile
+          tone="solar"
           k={t('history.kProd')}
           v={kwh(a.n ? a.prod : null)}
           s={
@@ -68,6 +71,7 @@ export function Kpis({ agg: a, period, exp, tariff, currency, tariffConfirmed, k
           }
         />
         <Tile
+          tone="grid"
           k={t('history.kSold')}
           v={kwh(a.sold)}
           s={
@@ -77,6 +81,7 @@ export function Kpis({ agg: a, period, exp, tariff, currency, tariffConfirmed, k
           }
         />
         <Tile
+          tone="batt"
           k={
             <>
               {t('history.kInc')} <Approx confirmed={tariffConfirmed} />
@@ -88,7 +93,7 @@ export function Kpis({ agg: a, period, exp, tariff, currency, tariffConfirmed, k
                 '—'
               ) : (
                 <>
-                  {income >= 1e6 ? fmt.moneyShort(income) : fmt.number(income)} <small>{currency}</small>
+                  {income >= 1e6 ? fmt.moneyShort(income) : fmt.income(income)} <small>{currency}</small>
                 </>
               )}
             </>
@@ -96,7 +101,7 @@ export function Kpis({ agg: a, period, exp, tariff, currency, tariffConfirmed, k
           s={
             tariff === null || !currency
               ? '—'
-              : t('history.metricRate', { value: fmt.number(tariff), currency })
+              : t('history.metricRate', { value: fmt.rate(tariff), currency })
           }
         />
         <Tile
@@ -139,7 +144,7 @@ export function Kpis({ agg: a, period, exp, tariff, currency, tariffConfirmed, k
   const ss = Math.round(selfSufficiencyPct(a));
   return (
     <div className="kpi-grid">
-      <Tile k={t('history.kProd')} v={kwh(a.n ? a.prod : null, 0)} s={model} />
+      <Tile tone="solar" k={t('history.kProd')} v={kwh(a.n ? a.prod : null, 0)} s={model} />
       <Tile
         k={t('history.kUse')}
         v={kwh(a.n ? a.use : null, 0)}

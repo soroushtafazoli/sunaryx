@@ -62,20 +62,23 @@ function LiveContent({ view }: { view: LiveView }) {
 
   return (
     <>
-      {exp && <OutageBanner banner={bannerState} now={now} hour={hour} />}
-      <Hero view={view} now={now} hour={hour} />
-      <Scrubber
-        hour={hour}
-        maxHour={view.maxHour}
-        live={!replaying}
-        playing={playing}
-        onScrub={seek}
-        onPlay={toggle}
-        onLive={() => seek(null)}
-      />
-
-      <div className="row">
+      {exp && <OutageBanner banner={bannerState} ctx={ctx} />}
+      <div className="live-overview">
+        <div className="production-panel">
+          <Hero view={view} now={now} hour={hour} />
+          <Scrubber
+            hour={hour}
+            maxHour={view.maxHour}
+            live={!replaying}
+            playing={playing}
+            onScrub={seek}
+            onPlay={toggle}
+            onLive={() => seek(null)}
+          />
+        </div>
         <FlowCard now={now} live={view.live} exp={exp} replaying={replaying} />
+      </div>
+      <div className="live-metrics">
         {exp ? <ExportCards view={view} ctx={ctx} inOut={inOut} /> : <SelfCards ctx={ctx} />}
       </div>
 

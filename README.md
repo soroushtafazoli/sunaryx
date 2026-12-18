@@ -30,7 +30,9 @@ Open [the dashboard](http://localhost:5173). A new demo session opens in English
 
 Use `npm run build:demo` from `frontend/` to build `frontend/dist/`, including the MIT license and bundled third-party notices. Run `npm run preview` to serve that production output locally. The demo build excludes client environment variables and uses a Content Security Policy that blocks network connections from the application.
 
-The demo remembers the scenario for the tab and saves language and theme in browser preferences. An explicit scenario in the URL takes precedence. Settings changes and alert acknowledgements stay in memory and reset on reload. Demo CSVs carry the source and scenario in the filename and data columns.
+New demo tabs start in Phoenix with USD. Choose `site=phoenix`, `site=reunion` or `site=isfahan` to simulate the same rooftop system in a different location. Each scenario uses the local clock. The outage begins about half an hour before local sunset. For example, open [the Isfahan outage with English labels and USD](http://localhost:5173/?site=isfahan&currency=USD&scenario=grid-outage&lang=en).
+
+Changing the site selects its default currency. Override it with `currency=USD`, `currency=EUR` or `currency=IRT`. Each currency uses a sample export tariff. Edit it under Settings → Electricity sales. The demo does no currency conversion. The tab remembers the scenario, site, currency and tariff per site and currency. URL selections take precedence. Switching site or currency reloads the demo, resetting other calculation settings and alert acknowledgements. Language and theme persist in browser preferences. Demo CSVs carry the source and scenario in the filename and data columns.
 
 For deployment, serve the contents of `frontend/dist/` at the root of a dedicated HTTPS origin. Return `index.html` for dashboard routes and return 404 for missing assets and API or hub paths. Revalidate HTML and cache hashed files under `/assets/` as immutable. Keep the demo origin separate from the API, SignalR and database. Preserve the Content Security Policy and add an HTTP `frame-ancestors` restriction on the static host.
 

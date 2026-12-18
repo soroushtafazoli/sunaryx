@@ -1,4 +1,4 @@
-import { isoAt } from '@/lib/dates';
+import { TZ, isoAt } from '@/lib/dates';
 import type { DemoScenario } from '../demoScenarios';
 import type { LiveResponse } from '../types';
 import { demoEnergy } from './history';
@@ -34,7 +34,7 @@ export function mockLive(now: Date = new Date(), scenario?: DemoScenario): LiveR
       peakPowerKw: day.KWP,
       batteryCapacityKwh: day.CAP,
       batteryReserveSocPct: day.RES * 100,
-      timeZone: 'Asia/Tehran',
+      timeZone: TZ,
     },
     observedAt: f.t,
     serverTime: isoAt(date, hour),
@@ -73,8 +73,10 @@ export function mockLive(now: Date = new Date(), scenario?: DemoScenario): LiveR
             timeLeftMinutes: runtime.hours === null ? null : Math.round(runtime.hours * 60),
           },
     income: {
-      amount: Math.round(totals.exportKwh! * settings.tariffPerKwh),
-      currency: 'IRT',
+      amount: Number(
+        (totals.exportKwh! * settings.tariffPerKwh).toFixed(settings.tariffCurrency === 'IRT' ? 0 : 2),
+      ),
+      currency: settings.tariffCurrency ?? 'IRT',
       pricePerKwh: settings.tariffPerKwh,
       isApproximate: !settings.tariffConfirmed,
     },

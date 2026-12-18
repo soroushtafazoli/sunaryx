@@ -1,3 +1,4 @@
+import { CardIcon } from '@/layout/icons';
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
@@ -249,6 +250,7 @@ export default function HistoryPage() {
       <section className="card history-metric-card" aria-label={t('history.metricChart')}>
         <div className="card-h history-metric-head">
           <h2>
+            <CardIcon name="chart" />
             <span className="history-value-enter" key={chartTitle}>
               {chartTitle}
             </span>

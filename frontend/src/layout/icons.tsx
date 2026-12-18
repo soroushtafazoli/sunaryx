@@ -25,3 +25,24 @@ export function Icon({ name }: { name: Name }) {
     </svg>
   );
 }
+
+const symbols = {
+  panel: 'M4 10h16l2 10H2zM9 10 8 20m7-10 1 10M3 15h18M12 2v3M5 4l2 2m12-2-2 2',
+  sales: 'M3 6h18v13H3zM3 10h18M7 15h4',
+  schedule: 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 15l3 3 5-5',
+  display: 'M2 4h20v13H2zM12 17v4M8 21h8',
+  source: 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',
+  inverter: 'M4 3h16v18H4zM7 13q2-6 5 0t5 0M8 7h3',
+  battery: 'M2 6h18v12H2zM23 10v4M6 10v4m4-4v4m4-4v4',
+  signal: 'M3 9Q12 1 21 9M6 13Q12 7 18 13M9 17q3-3 6 0M12 20v.2',
+  chart: 'M4 4v16h17M9 16v-4m5 4V5m5 11V9',
+  alert: 'M5 16v-6a7 7 0 0 1 14 0v6l2 2H3zM10 21h4',
+};
+export type SymbolName = keyof typeof symbols;
+export function CardIcon({ name }: { name: SymbolName }) {
+  return (
+    <svg className="card-icon" data-icon={name} viewBox="0 0 24 24" aria-hidden="true">
+      <path d={symbols[name]} />
+    </svg>
+  );
+}

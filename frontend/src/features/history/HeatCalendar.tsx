@@ -82,7 +82,7 @@ export function HeatCalendar({
     if (hasData(hovered) || hovered.sold !== null)
       details.push([t('history.metrics.export'), energy(hovered.sold), 'grid']);
     const income = salesIncome(hovered.sold, tariff);
-    if (income !== null && currency) details.push([t('history.kInc'), `${fmt.number(income)} ${currency}`]);
+    if (income !== null && currency) details.push([t('history.kInc'), `${fmt.income(income)} ${currency}`]);
     if (hasData(hovered) && kwp > 0)
       details.push([t('history.kYield'), `${fmt.number(hovered.prod / kwp, 2)} ${t('history.kwhkwp')}`]);
     if (hasData(hovered) && hovered.clear > 0.2)

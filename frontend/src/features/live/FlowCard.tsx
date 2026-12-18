@@ -5,6 +5,7 @@ import { useUi } from '@/settings/store';
 import type { LiveResponse } from '@/api/types';
 import type { Now } from './model';
 import { createSankey } from './sankey';
+import { PowerMap } from './PowerMap';
 import type { NodeId, Sankey } from './sankey';
 
 type Layout = 'self' | 'exp' | 'out';
@@ -60,6 +61,7 @@ export function FlowCard({
   const sankey = useRef<Sankey | null>(null);
   const layoutKey = useRef('');
   const [compact, setCompact] = useState(false);
+  const [detail, setDetail] = useState(false);
   const layout: Layout = exp ? (now.outage ? 'out' : now.grid < -0.001 ? 'self' : 'exp') : 'self';
 
   // follow the card's width: the narrow layout has smaller labels
@@ -111,17 +113,29 @@ export function FlowCard({
   const v = replaying || now.gap ? null : live.readings.gridVoltageV;
   const hz = live.readings.gridFrequencyHz;
   return (
-    <section className="card rise" style={{ animationDelay: '.08s' }} aria-label={t('live.flow.title')}>
+    <section
+      className="card power-panel rise"
+      style={{ animationDelay: '.08s' }}
+      aria-label={t('live.flow.title')}
+    >
       <div className="card-h">
         <h2>{t('live.flow.title')}</h2>
-        <span>{now.gap ? t('live.flow.noData') : t('live.flow.estimated')}</span>
+        <button type="button" className="flow-switch" onClick={() => setDetail(!detail)}>
+          {t(detail ? 'live.flow.map' : 'live.flow.breakdown')}
+        </button>
       </div>
-      <svg
-        ref={svg}
-        className={`sankey${now.gap ? ' stale' : ''}`}
-        role="img"
-        aria-label={t('live.flow.title')}
-      />
+      <span className="flow-caption">{now.gap ? t('live.flow.noData') : t('live.flow.estimated')}</span>
+      <div className="flow-stage">
+        {!detail && <PowerMap now={now} exp={exp} />}
+        <div hidden={!detail}>
+          <svg
+            ref={svg}
+            className={`sankey${now.gap ? ' stale' : ''}`}
+            role="img"
+            aria-label={t('live.flow.title')}
+          />
+        </div>
+      </div>
       <div className="flow-foot">
         <div>
           <b>{t('live.flow.inverter')}</b>

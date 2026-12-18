@@ -4,7 +4,10 @@ import { batteryRuntime, DISCHARGE_EFFICIENCY } from '@/lib/batteryRuntime';
 import { useFormatter } from '@/lib/useFormatter';
 import { simulationStatus } from './model';
 
-const PRESETS = ['essential', 'typical', 'heavy', 'custom'] as const;
+import { AppliancePicker } from './AppliancePicker';
+import { useAppliances } from './appliances';
+
+const PRESETS = ['essential', 'typical', 'heavy', 'custom', 'devices'] as const;
 type Preset = (typeof PRESETS)[number];
 
 interface Props {
@@ -21,6 +24,7 @@ export function RuntimeEstimator(p: Props) {
   const { t } = useTranslation();
   const fmt = useFormatter();
   const [preset, setPreset] = useState<Preset>('typical');
+  const devices = useAppliances();
   const [custom, setCustom] = useState('');
   const [soc, setSoc] = useState<string>();
   const [reserve, setReserve] = useState<string>();
@@ -32,6 +36,7 @@ export function RuntimeEstimator(p: Props) {
   const typical = p.typicalKw ?? (p.demo ? 1.1 : null);
   const customKw = parse(custom);
   const loads = {
+    devices: devices.loadKw,
     essential: 0.4,
     typical,
     heavy: 3.2,
@@ -54,6 +59,7 @@ export function RuntimeEstimator(p: Props) {
         : `${fmt.number(value, digits)} ${unit}`;
   const pct = (value: number | null) => (value === null ? t('battery.simUnknown') : fmt.percent(value));
   const reset = () => {
+    devices.reset();
     setPreset('typical');
     setCustom('');
     setSoc(undefined);
@@ -65,7 +71,7 @@ export function RuntimeEstimator(p: Props) {
       t('battery.simRuntime'),
       status === 'Unknown' || runtime.hours === null ? '—' : fmt.duration(runtime.hours),
     ],
-    [t('battery.simLoad'), display(loadKw !== null && loadKw > 0 ? loadKw : null, 'kW', 2)],
+    [t('battery.simLoad'), display(loadKw, 'kW', 2)],
     [t('battery.simLimit'), display(p.maxOutputKw, 'kW', 2)],
   ];
 
@@ -108,6 +114,7 @@ export function RuntimeEstimator(p: Props) {
               ))}
             </div>
           </fieldset>
+          {preset === 'devices' && <AppliancePicker {...devices} />}
           <div className="runtime-inputs">
             {preset === 'custom' && (
               <label>
@@ -157,7 +164,7 @@ export function RuntimeEstimator(p: Props) {
           <span className="runtime-status" data-status={status}>
             {t(`battery.simState.${status}`)}
           </span>
-          <p>{t(`battery.simReason.${status}`)}</p>
+          <p>{loadKw === 0 ? t('battery.devices.empty') : t(`battery.simReason.${status}`)}</p>
           <dl>
             {resultRows.map(([label, value]) => (
               <div key={label}>

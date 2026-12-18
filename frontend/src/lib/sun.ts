@@ -1,10 +1,8 @@
+import { plantSite } from './market';
 import type { IsoDate } from '@/api/types';
 
 // Sunrise / sunset and the clear-sky production curve, computed in the browser: the API gives no sun times.
-// City-center coordinates for the Isfahan reference scenario.
-const LAT = 32.65;
-const LON = 51.67;
-const TZ_OFFSET_MIN = 210; // Asia/Tehran, no daylight saving since 2022
+const { lat: LAT, lon: LON, minutes: TZ_OFFSET_MIN } = plantSite;
 
 const rad = (d: number) => (d * Math.PI) / 180;
 

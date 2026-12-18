@@ -1,5 +1,5 @@
 import type { FrameDto, GapDto, IsoDate, OutageRecord, PlantProfile } from '@/api/types';
-import { isoAt } from '@/lib/dates';
+import { isoAt, TZ } from '@/lib/dates';
 import { clearSky, sunTimes } from '@/lib/sun';
 import { MAX_STEP_H } from '@/lib/timeline';
 import type { DayTelemetry } from './dayTelemetry';
@@ -72,7 +72,7 @@ export function dayCurve(
   frames: FrameDto[],
   gaps: GapDto[],
   o: Opts,
-  timeline = dayTelemetry({ date: o.date, timeZone: 'Asia/Tehran', frames, gaps }, o.date, 24),
+  timeline = dayTelemetry({ date: o.date, timeZone: TZ, frames, gaps }, o.date, 24),
 ): DayCurve {
   const pts = timeline.samples.map(({ h, frame }) => ({ h, ...telemetryValues(frame, !!o.ambiguous) }));
   const clearCurve = clearSky(o.kwp, sunTimes(o.date), o.profile);

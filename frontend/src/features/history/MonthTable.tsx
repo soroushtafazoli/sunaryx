@@ -22,6 +22,7 @@ export function MonthTable({ rows, lang, exp, tariff, currency, onPick }: Props)
   const head = exp
     ? (['thMonth', 'thProd', 'thSold', 'thInc', 'thOut', 'thBatt', 'thModel'] as const)
     : (['thMonth', 'thProd', 'thUse', 'thExp', 'thImp', 'thSS', 'thModel'] as const);
+  const labels = head.map((k) => t(`history.${k}`, { currency: currency ?? '—' }));
   const cols = exp ? 'minmax(0,1.5fr) repeat(6,minmax(0,1fr))' : 'minmax(0,1.7fr) repeat(6,minmax(0,1fr))';
 
   let anyPart = false;
@@ -70,9 +71,9 @@ export function MonthTable({ rows, lang, exp, tariff, currency, onPick }: Props)
       <div className="tbl-wrap">
         <div className="tbl" role="table">
           <div className="tr th" role="row" style={{ gridTemplateColumns: cols }}>
-            {head.map((k) => (
-              <span key={k} role="columnheader">
-                {t(`history.${k}`)}
+            {labels.map((label) => (
+              <span key={label} role="columnheader">
+                {label}
               </span>
             ))}
           </div>
@@ -94,6 +95,9 @@ export function MonthTable({ rows, lang, exp, tariff, currency, onPick }: Props)
               <span role="rowheader">{r.name}</span>
               {r.cells.map((c, i) => (
                 <span key={i} role="cell" className="num">
+                  <span className="month-field" aria-hidden="true">
+                    {labels[i + 1]}
+                  </span>
                   {c}
                 </span>
               ))}
@@ -105,7 +109,7 @@ export function MonthTable({ rows, lang, exp, tariff, currency, onPick }: Props)
         {exp
           ? tariff === null || !currency
             ? null
-            : t('history.metricRate', { value: fmt.number(tariff), currency })
+            : t('history.metricRate', { value: fmt.rate(tariff), currency })
           : t('history.tblCapSelf')}
         {anyPart && (
           <>

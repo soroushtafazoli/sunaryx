@@ -1,3 +1,4 @@
+import { MarketControls } from './MarketControls';
 import { Link, NavLink, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { USE_MOCKS } from '@/api/mode';
@@ -94,6 +95,7 @@ export function DemoControls() {
       <time className="num" dateTime={isoAt(scenario.date, scenario.hour)}>
         {fmt.longDate(dayAnchor(scenario.date))} · {fmt.clock(scenario.hour)}
       </time>
+      <MarketControls />
     </div>
   );
 }
