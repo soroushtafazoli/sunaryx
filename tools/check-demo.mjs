@@ -91,7 +91,7 @@ async function ready(page, path) {
 }
 
 async function visit(page, path, scenario, lang = 'en', params = {}) {
-  const query = new URLSearchParams({ scenario, lang, ...params });
+  const query = new URLSearchParams({ site: 'isfahan', scenario, lang, ...params });
   const response = await page.goto(origin + path + '?' + query, {
     waitUntil: 'load',
   });
@@ -561,6 +561,10 @@ async function fullDemoChecks() {
   await page.reload();
   await ready(page, '/battery');
   assert.equal(await trigger.getAttribute('data-scenario'), 'grid-outage');
+  assert.equal(await page.getByLabel('Plant location').inputValue(), 'phoenix');
+  assert.match(await page.locator('main').innerText(), /49 min/);
+  await visit(page, '/battery', 'grid-outage');
+  assert.equal(await page.getByLabel('Plant location').inputValue(), 'isfahan');
   assert.match(await page.locator('main').innerText(), /54 min/);
   const estimator = page.getByRole('region', {
     name: 'Backup runtime estimator',
@@ -944,10 +948,13 @@ async function fullDemoChecks() {
   await selectScenario(animated, 'night');
   await ready(animated, '/');
   await animated.locator('.hero .reveal[width="1200"]').waitFor({ state: 'attached' });
+  await animated.locator('svg.power-map').waitFor();
+  await animated.getByRole('button', { name: 'Show breakdown' }).click();
+  await animated.locator('svg.sankey').waitFor();
   await animated.locator('.sankey path[d]').first().waitFor({ state: 'attached' });
   const geometry = () =>
     animated
-      .locator('.hero svg, svg.sankey')
+      .locator('.hero .sky svg, svg.sankey')
       .evaluateAll((nodes) =>
         nodes.map((node) =>
           [...node.querySelectorAll('path[d], .reveal')].map((path) => [
